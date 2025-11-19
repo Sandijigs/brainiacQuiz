@@ -1,0 +1,42 @@
+{
+  "name": "miniquiz",
+  "version": "1.0.0",
+  "description": "Mobile-first Web3 quiz game powered by Celo + MiniPay",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "contracts",
+    "relayer"
+  ],
+  "scripts": {
+    "install:all": "pnpm install",
+    "dev": "concurrently \"pnpm --filter backend dev\" \"pnpm --filter frontend dev\"",
+    "dev:all": "concurrently \"pnpm --filter backend dev\" \"pnpm --filter frontend dev\" \"pnpm --filter relayer dev\"",
+    "build": "pnpm --filter backend build && pnpm --filter frontend build",
+    "build:contracts": "pnpm --filter contracts compile",
+    "deploy:contracts": "pnpm --filter contracts deploy",
+    "test": "pnpm --filter contracts test && pnpm --filter backend test",
+    "test:contracts": "pnpm --filter contracts test",
+    "test:backend": "pnpm --filter backend test",
+    "lint": "pnpm --filter frontend lint && pnpm --filter backend lint",
+    "clean": "pnpm --filter frontend clean && pnpm --filter backend clean && pnpm --filter contracts clean"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "keywords": [
+    "celo",
+    "minipay",
+    "quiz",
+    "web3",
+    "blockchain",
+    "hackathon"
+  ],
+  "author": "MiniQuiz Team",
+  "license": "MIT"
+}
